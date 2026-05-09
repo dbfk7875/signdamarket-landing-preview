@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>싸인다마켓 - 온라인 쇼핑몰 점주 모집 (시안 A)</title>
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#FF3B0F;
+  --primary-dark:#D62A00;
+  --accent:#FFD500;
+  --black:#0A0A0A;
+  --gray-900:#1A1A1A;
+  --gray-700:#444;
+  --gray-500:#888;
+  --gray-200:#EEE;
+  --gray-100:#F6F6F6;
+  --cream:#FFF8F2;
+  --white:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;}
+html,body{font-family:'Pretendard','Apple SD Gothic Neo',sans-serif;color:var(--black);background:var(--white);line-height:1.5;}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+button{cursor:pointer;border:none;font-family:inherit;}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;}
+
+/* ========= Top Bar ========= */
+.topbar{background:var(--black);color:#fff;font-size:13px;padding:10px 0;text-align:center;font-weight:500;letter-spacing:-.2px;}
+.topbar b{color:var(--accent);}
+
+/* ========= Header ========= */
+.header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--gray-200);z-index:100;}
+.header-inner{display:flex;justify-content:space-between;align-items:center;height:68px;}
+.logo{font-size:22px;font-weight:900;letter-spacing:-.5px;}
+.logo .dot{color:var(--primary);}
+.gnb{display:flex;gap:32px;font-weight:600;font-size:15px;}
+.gnb a{color:var(--gray-700);}
+.gnb a:hover{color:var(--primary);}
+.cta-mini{background:var(--primary);color:#fff;padding:10px 20px;border-radius:999px;font-weight:700;font-size:14px;}
+
+/* ========= Hero ========= */
+.hero{position:relative;background:linear-gradient(135deg,#FFF1EA 0%,#FFE5D6 100%);padding:80px 0 100px;overflow:hidden;}
+.hero::before{content:"";position:absolute;top:-200px;right:-100px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(255,59,15,.18) 0%,transparent 70%);}
+.hero::after{content:"";position:absolute;bottom:-150px;left:-50px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(255,213,0,.25) 0%,transparent 70%);}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--primary);color:var(--primary);font-weight:800;font-size:14px;padding:8px 16px;border-radius:999px;margin-bottom:24px;}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--primary);animation:blink 1.2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+.hero h1{font-size:64px;font-weight:900;line-height:1.1;letter-spacing:-1.5px;margin-bottom:20px;}
+.hero h1 .hl{background:linear-gradient(180deg,transparent 60%,var(--accent) 60%);}
+.hero h1 .red{color:var(--primary);}
+.hero p.sub{font-size:20px;color:var(--gray-700);font-weight:500;margin-bottom:36px;line-height:1.5;}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-primary{background:var(--primary);color:#fff;padding:18px 32px;border-radius:12px;font-weight:800;font-size:17px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(255,59,15,.35);transition:all .2s;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(255,59,15,.45);}
+.btn-secondary{background:#fff;color:var(--black);padding:18px 32px;border-radius:12px;font-weight:800;font-size:17px;border:2px solid var(--black);}
+.hero-stats{display:flex;gap:32px;margin-top:48px;}
+.hero-stat{}
+.hero-stat .num{font-size:32px;font-weight:900;color:var(--primary);}
+.hero-stat .lab{font-size:13px;color:var(--gray-700);font-weight:600;}
+
+/* Hero visual card */
+.hero-card{position:relative;background:#fff;border-radius:24px;padding:32px;box-shadow:0 30px 80px rgba(255,59,15,.18);transform:rotate(-2deg);}
+.hero-card::after{content:"";position:absolute;top:20px;left:20px;right:-12px;bottom:-12px;background:var(--primary);border-radius:24px;z-index:-1;}
+.hc-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px dashed var(--gray-200);}
+.hc-row:last-child{border-bottom:0;}
+.hc-row .lab{font-weight:600;color:var(--gray-700);font-size:14px;}
+.hc-row .val{font-weight:800;font-size:18px;}
+.hc-row .strike{color:var(--gray-500);text-decoration:line-through;font-size:14px;font-weight:600;margin-right:8px;}
+.hc-row .hot{color:var(--primary);}
+.hc-title{font-weight:900;font-size:22px;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+.hc-title .tag{background:var(--accent);color:var(--black);font-size:11px;padding:3px 8px;border-radius:6px;font-weight:800;}
+.hc-bottom{margin-top:20px;padding-top:20px;border-top:2px solid var(--black);display:flex;justify-content:space-between;align-items:baseline;}
+.hc-bottom .total-lab{font-size:14px;font-weight:700;}
+.hc-bottom .total-val{font-size:36px;font-weight:900;color:var(--primary);letter-spacing:-1px;}
+
+/* ========= Counter Strip ========= */
+.counter-strip{background:var(--black);color:#fff;padding:24px 0;}
+.counter-inner{display:flex;justify-content:center;align-items:center;gap:40px;flex-wrap:wrap;}
+.counter-strip .text{font-size:18px;font-weight:700;}
+.counter-strip .text b{color:var(--accent);}
+.counter-box{display:flex;gap:8px;}
+.counter-box .digit{background:var(--primary);color:#fff;font-weight:900;font-size:24px;padding:8px 12px;border-radius:8px;min-width:42px;text-align:center;}
+.counter-box .colon{font-size:24px;font-weight:900;align-self:center;}
+
+/* ========= Section base ========= */
+section{padding:100px 0;}
+.section-title{text-align:center;margin-bottom:64px;}
+.section-tag{display:inline-block;background:var(--cream);color:var(--primary);font-weight:800;font-size:14px;padding:8px 16px;border-radius:999px;margin-bottom:16px;letter-spacing:-.3px;}
+.section-title h2{font-size:48px;font-weight:900;line-height:1.2;letter-spacing:-1px;}
+.section-title h2 .red{color:var(--primary);}
+.section-title h2 .hl{background:linear-gradient(180deg,transparent 65%,var(--accent) 65%);padding:0 4px;}
+.section-title p{margin-top:16px;font-size:18px;color:var(--gray-700);}
+
+/* ========= Problem section ========= */
+.problem{background:var(--cream);}
+.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.problem-card{background:#fff;padding:36px 28px;border-radius:20px;border:2px solid transparent;transition:all .2s;}
+.problem-card:hover{border-color:var(--primary);transform:translateY(-4px);}
+.problem-card .ico{font-size:42px;margin-bottom:16px;}
+.problem-card h3{font-size:22px;font-weight:900;margin-bottom:12px;line-height:1.3;}
+.problem-card p{color:var(--gray-700);font-size:15px;line-height:1.6;}
+
+/* ========= Big Numbers - 가맹비 할인 ========= */
+.bignum{background:linear-gradient(135deg,var(--black) 0%,#2A1505 100%);color:#fff;position:relative;overflow:hidden;}
+.bignum::before{content:"LIMITED";position:absolute;top:60px;right:-100px;font-size:200px;font-weight:900;color:rgba(255,59,15,.08);letter-spacing:10px;}
+.bignum .section-title h2{color:#fff;}
+.bignum .section-title p{color:#ccc;}
+.bignum-card{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);border-radius:32px;padding:60px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden;}
+.bignum-card::after{content:"";position:absolute;top:-50px;right:-50px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.08);}
+.bignum-left{position:relative;z-index:2;}
+.bn-tag{display:inline-block;background:var(--accent);color:var(--black);font-weight:900;font-size:14px;padding:8px 16px;border-radius:8px;margin-bottom:24px;}
+.bignum-left h3{font-size:36px;font-weight:900;line-height:1.2;color:#fff;margin-bottom:16px;letter-spacing:-1px;}
+.bignum-left p{font-size:17px;color:rgba(255,255,255,.85);line-height:1.6;}
+.bignum-right{position:relative;z-index:2;text-align:center;background:rgba(0,0,0,.25);border-radius:24px;padding:40px;backdrop-filter:blur(10px);}
+.bn-before{font-size:18px;color:rgba(255,255,255,.7);font-weight:600;margin-bottom:8px;}
+.bn-strike{font-size:42px;color:rgba(255,255,255,.5);text-decoration:line-through;font-weight:900;margin-bottom:8px;}
+.bn-arrow{font-size:24px;color:var(--accent);margin:8px 0;}
+.bn-after-lab{font-size:18px;color:var(--accent);font-weight:800;margin-bottom:8px;}
+.bn-big{font-size:96px;font-weight:900;color:#fff;line-height:1;letter-spacing:-3px;}
+.bn-big .unit{font-size:36px;}
+.bn-note{margin-top:16px;font-size:14px;color:rgba(255,255,255,.7);}
+
+/* ========= Compare Table ========= */
+.compare{background:#fff;}
+.compare-wrap{max-width:1000px;margin:0 auto;}
+.compare-table{display:grid;grid-template-columns:1.2fr 1fr 1.3fr;border-radius:24px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.08);}
+.ct-cell{padding:20px 24px;border-bottom:1px solid var(--gray-200);font-size:15px;display:flex;align-items:center;}
+.ct-head{background:var(--gray-100);color:var(--gray-500);font-weight:700;font-size:14px;text-align:center;justify-content:center;padding:24px;border-bottom:2px solid var(--gray-200);}
+.ct-head.off{background:#EEE;color:#666;}
+.ct-head.on{background:var(--primary);color:#fff;font-size:18px;font-weight:900;position:relative;}
+.ct-head.on::before{content:"추천";position:absolute;top:-12px;right:16px;background:var(--accent);color:var(--black);font-size:11px;font-weight:900;padding:4px 10px;border-radius:6px;}
+.ct-row-label{background:var(--gray-100);font-weight:800;font-size:15px;color:var(--black);}
+.ct-cell.off{color:#666;background:#FAFAFA;}
+.ct-cell.on{background:#FFF8F2;color:var(--black);font-weight:700;border-left:3px solid var(--primary);border-right:3px solid var(--primary);}
+.ct-row:last-child .ct-cell{border-bottom:0;}
+.ct-cell.on b{color:var(--primary);}
+.ct-cell .x{color:#999;margin-right:6px;}
+.ct-cell .o{color:var(--primary);font-weight:900;margin-right:6px;}
+
+/* ========= System / Structure ========= */
+.system{background:linear-gradient(180deg,var(--cream) 0%,#fff 100%);}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative;margin-bottom:60px;}
+.flow-step{background:#fff;border:2px solid var(--gray-200);border-radius:24px;padding:36px 28px;text-align:center;position:relative;transition:all .2s;}
+.flow-step:hover{border-color:var(--primary);transform:translateY(-4px);box-shadow:0 12px 32px rgba(255,59,15,.12);}
+.flow-step .step{position:absolute;top:-18px;left:50%;transform:translateX(-50%);background:var(--primary);color:#fff;font-weight:900;font-size:14px;padding:6px 16px;border-radius:999px;}
+.flow-step .ico{width:80px;height:80px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:36px;margin:8px auto 20px;}
+.flow-step h3{font-size:22px;font-weight:900;margin-bottom:12px;}
+.flow-step p{color:var(--gray-700);font-size:15px;line-height:1.6;}
+.flow-step .arrow{position:absolute;top:50%;right:-18px;transform:translateY(-50%);font-size:24px;color:var(--primary);font-weight:900;z-index:2;}
+.flow-step:last-child .arrow{display:none;}
+
+/* ========= 1:1 Manager ========= */
+.manager{background:var(--black);color:#fff;}
+.manager .section-title h2{color:#fff;}
+.manager-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.manager-left h3{font-size:42px;font-weight:900;line-height:1.2;margin-bottom:20px;letter-spacing:-1px;}
+.manager-left h3 .yellow{color:var(--accent);}
+.manager-left p{font-size:17px;color:#ccc;line-height:1.7;margin-bottom:24px;}
+.manager-list{list-style:none;}
+.manager-list li{display:flex;align-items:flex-start;gap:12px;padding:12px 0;font-size:16px;color:#fff;}
+.manager-list li::before{content:"✓";color:var(--accent);font-weight:900;font-size:20px;flex-shrink:0;}
+.chat-mock{background:#1A1A1A;border-radius:24px;padding:24px;border:1px solid #333;}
+.chat-bubble{margin-bottom:14px;display:flex;gap:10px;}
+.chat-bubble.me{justify-content:flex-end;}
+.chat-bubble .ava{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:13px;flex-shrink:0;}
+.chat-bubble .msg{background:#2A2A2A;color:#fff;padding:12px 16px;border-radius:16px;font-size:14px;max-width:75%;line-height:1.5;}
+.chat-bubble.me .msg{background:var(--primary);color:#fff;}
+.chat-time{text-align:center;color:#666;font-size:12px;margin-bottom:16px;}
+
+/* ========= Why Online vs Offline (visual cards) ========= */
+.vsc{background:#fff;}
+.vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.vs-card{padding:48px 36px;border-radius:24px;position:relative;overflow:hidden;}
+.vs-card.off{background:#F4F4F4;color:#666;}
+.vs-card.on{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);color:#fff;}
+.vs-card.on::after{content:"";position:absolute;top:-80px;right:-80px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.1);}
+.vs-tag{display:inline-block;font-size:13px;font-weight:800;padding:6px 14px;border-radius:8px;margin-bottom:16px;}
+.vs-card.off .vs-tag{background:#DDD;color:#666;}
+.vs-card.on .vs-tag{background:var(--accent);color:var(--black);}
+.vs-card h3{font-size:28px;font-weight:900;margin-bottom:24px;}
+.vs-card ul{list-style:none;}
+.vs-card ul li{padding:12px 0;font-size:16px;display:flex;align-items:flex-start;gap:10px;border-bottom:1px solid rgba(0,0,0,.06);}
+.vs-card.on ul li{border-bottom-color:rgba(255,255,255,.15);}
+.vs-card.off ul li::before{content:"✕";color:#999;font-weight:900;}
+.vs-card.on ul li::before{content:"✓";color:var(--accent);font-weight:900;font-size:18px;}
+
+/* ========= FAQ ========= */
+.faq{background:var(--cream);}
+.faq-list{max-width:900px;margin:0 auto;}
+.faq-item{background:#fff;border-radius:16px;margin-bottom:12px;overflow:hidden;border:2px solid transparent;transition:all .2s;}
+.faq-item.open{border-color:var(--primary);}
+.faq-q{padding:24px 28px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:800;font-size:17px;}
+.faq-q .qmark{display:inline-block;width:32px;height:32px;border-radius:50%;background:var(--primary);color:#fff;text-align:center;line-height:32px;font-weight:900;margin-right:14px;flex-shrink:0;}
+.faq-q .qtxt{flex:1;}
+.faq-q .ico{transition:transform .2s;font-size:20px;color:var(--primary);}
+.faq-item.open .faq-q .ico{transform:rotate(45deg);}
+.faq-a{display:none;padding:0 28px 24px 74px;color:var(--gray-700);font-size:15px;line-height:1.7;}
+.faq-item.open .faq-a{display:block;}
+
+/* ========= Apply Form ========= */
+.apply{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);color:#fff;position:relative;overflow:hidden;}
+.apply::before{content:"";position:absolute;top:-100px;left:-100px;width:400px;height:400px;border-radius:50%;background:rgba(255,213,0,.12);}
+.apply::after{content:"";position:absolute;bottom:-150px;right:-100px;width:500px;height:500px;border-radius:50%;background:rgba(0,0,0,.15);}
+.apply .section-title h2{color:#fff;}
+.apply .section-title p{color:rgba(255,255,255,.9);}
+.apply-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;position:relative;z-index:2;}
+.apply-info h3{font-size:32px;font-weight:900;margin-bottom:20px;line-height:1.3;}
+.apply-info h3 .yellow{color:var(--accent);}
+.apply-info p{font-size:16px;color:rgba(255,255,255,.9);line-height:1.7;margin-bottom:32px;}
+.info-card{background:rgba(0,0,0,.25);backdrop-filter:blur(10px);padding:24px;border-radius:16px;margin-bottom:16px;}
+.info-card .lab{font-size:13px;color:var(--accent);font-weight:800;margin-bottom:6px;}
+.info-card .val{font-size:18px;font-weight:800;}
+.form-card{background:#fff;color:var(--black);padding:40px;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.25);}
+.form-card h3{font-size:24px;font-weight:900;margin-bottom:8px;}
+.form-card .desc{color:var(--gray-700);font-size:14px;margin-bottom:24px;}
+.fg{margin-bottom:16px;}
+.fg label{display:block;font-weight:700;font-size:13px;color:var(--gray-900);margin-bottom:6px;}
+.fg label .req{color:var(--primary);}
+.fg input,.fg select,.fg textarea{width:100%;padding:14px 16px;border:1.5px solid var(--gray-200);border-radius:10px;font-size:15px;font-family:inherit;transition:all .15s;background:#fff;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(255,59,15,.12);}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.checkbox-row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray-700);margin:16px 0 20px;}
+.checkbox-row input{width:auto;}
+.btn-submit{width:100%;background:var(--primary);color:#fff;padding:18px;border-radius:12px;font-weight:900;font-size:18px;display:flex;justify-content:center;align-items:center;gap:8px;}
+.btn-submit:hover{background:var(--primary-dark);}
+
+/* ========= Footer ========= */
+.footer{background:var(--black);color:#999;padding:60px 0 40px;}
+.footer-top{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid #222;margin-bottom:24px;}
+.footer-logo{color:#fff;font-size:24px;font-weight:900;margin-bottom:16px;}
+.footer-logo .dot{color:var(--primary);}
+.footer-info{font-size:13px;line-height:1.8;}
+.footer-cta{text-align:right;}
+.footer-tel{font-size:32px;font-weight:900;color:#fff;margin-bottom:8px;}
+.footer-tel-lab{font-size:13px;color:#666;}
+.footer-bottom{font-size:12px;color:#666;text-align:center;}
+
+/* ========= Floating Buttons ========= */
+.floating{position:fixed;bottom:24px;right:24px;display:flex;flex-direction:column;gap:12px;z-index:50;}
+.float-btn{background:var(--primary);color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 8px 24px rgba(255,59,15,.4);transition:all .2s;}
+.float-btn:hover{transform:scale(1.08);}
+.float-btn.kakao{background:#FEE500;color:#3C1E1E;}
+
+/* ========= Responsive ========= */
+@media (max-width:900px){
+  .gnb{display:none;}
+  .hero{padding:60px 0 70px;}
+  .hero-inner{grid-template-columns:1fr;gap:40px;}
+  .hero h1{font-size:42px;}
+  .hero p.sub{font-size:17px;}
+  .hero-stats{gap:24px;}
+  .hero-stat .num{font-size:26px;}
+  .section-title h2{font-size:32px;}
+  section{padding:64px 0;}
+  .problem-grid,.flow,.vs-grid,.manager-grid,.apply-grid{grid-template-columns:1fr;gap:20px;}
+  .bignum-card{grid-template-columns:1fr;padding:36px 24px;}
+  .bn-big{font-size:64px;}
+  .compare-table{grid-template-columns:1fr;border-radius:16px;}
+  .ct-head,.ct-cell{padding:14px 16px;font-size:14px;}
+  .counter-inner{flex-direction:column;gap:16px;}
+  .footer-top{grid-template-columns:1fr;}
+  .footer-cta{text-align:left;}
+  .flow-step .arrow{display:none;}
+  .form-card{padding:28px 20px;}
+  .floating{bottom:16px;right:16px;}
+  .float-btn{width:54px;height:54px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="topbar">
+  🔥 <b>200호점 한정</b> · 가맹비 1,000만원 → <b>300만원 (70% OFF)</b> · 마감 임박
+</div>
+
+<!-- Header -->
+<header class="header">
+  <div class="wrap header-inner">
+    <div class="logo">싸인다<span class="dot">.</span>마켓</div>
+    <nav class="gnb">
+      <a href="#why">왜 싸인다</a>
+      <a href="#system">수익 구조</a>
+      <a href="#cost">창업 비용</a>
+      <a href="#faq">자주묻는질문</a>
+      <a href="#apply">설명회 신청</a>
+    </nav>
+    <a href="#apply" class="cta-mini">무료 상담</a>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <span class="hero-badge"><span class="dot"></span>200호점 한정 모집중</span>
+      <h1>
+        <span class="red">300만 원</span>으로 창업 가능합니다<br>
+        <span class="hl">누구나 할 수 있는</span> 온라인 매장<br>
+      </h1>
+      <p class="sub">
+        권리금 0원 · 임대료 0원 · 인테리어 0원<br>
+        <b>오프라인 매장 부담은 빼고, 수익 구조만 가져가세요.</b>
+      </p>
+      <div class="hero-cta">
+        <a href="#apply" class="btn-primary">담당자 배정받기 →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num">300만 원</div>
+          <div class="lab">평생 1회 패키지</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">0원</div>
+          <div class="lab">월세·인건비·재고</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">1:1</div>
+          <div class="lab">전담 매니저 배정</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hc-title">
+        싸인다 온라인 점주
+        <span class="tag">200호점 한정!!</span>
+      </div>
+      <div class="hc-row"><span class="lab">가맹비</span><span class="val"><span class="strike">1,000만원</span><span class="hot">300만원</span></span></div>
+      <div class="hc-row"><span class="lab">월세 / 보증금</span><span class="val">0원</span></div>
+      <div class="hc-row"><span class="lab">인테리어 / 간판</span><span class="val">0원</span></div>
+      <div class="hc-row"><span class="lab">재고 부담</span><span class="val">0원</span></div>
+      <div class="hc-row"><span class="lab">1:1 담당자 배정</span><span class="val">포함</span></div>
+      <div class="hc-row"><span class="lab">유지비</span><span class="val">평생 무료</span></div>
+      <div class="hc-bottom">
+        <span class="total-lab">총 부담</span>
+        <span class="total-val">300만 원</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Counter Strip -->
+<div class="counter-strip">
+  <div class="wrap counter-inner">
+    <div class="text">⏰ 200호점 마감까지 <b>D-37</b> · 남은 자리 <b id="remain">42</b>석</div>
+    <div class="counter-box">
+      <span class="digit">3</span><span class="digit">7</span>
+      <span class="colon">:</span>
+      <span class="digit">1</span><span class="digit">2</span>
+      <span class="colon">:</span>
+      <span class="digit">4</span><span class="digit">8</span>
+    </div>
+  </div>
+</div>
+
+<!-- Problem Section -->
+<section class="problem">
+  <div class="wrap">
+    <div class="section-title">
+      <span class="section-tag">💡 왜 '싸인다' 온라인 점주가 되어야 할까요?</span>
+      <h2>혹시 <span class="red">이런 고민</span> 하고 있지 않으세요?</h2>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="ico">😮‍💨</div>
+        <h3>" 부업은 하고 싶은데.. 창업 자금이 부담돼 "</h3>
+        <p>오프라인 매장은 권리금·보증금·인테리어만 <b>5천만 원</b> <br> 시작도 못 해보고 포기하시는 분들이 너무 많습니다.</p>
+      </div>
+      <div class="problem-card">
+        <div class="ico">📦</div>
+        <h3>" 재고 둘 곳도 없고.. 밤새 배송하긴 싫은데.. "</h3>
+        <p>스마트스토어 시작했다가 재고·CS·반품에 지쳐 그만두신 분, 너무 많습니다.<br> 그래서 체계적인 시스템이 있어야 합니다.</p>
+      </div>
+      <div class="problem-card">
+        <div class="ico">🤔</div>
+        <h3>" 진짜로 수익이 날까? 돈만 날리는 거 아냐? "</h3>
+        <p>싸인다는 <b>온라인 점주</b>를 모두 책임집니다. <br> 손님이 없어 걱정할 필요 없습니다!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Big Numbers -->
+<section class="bignum" id="cost">
+  <div class="wrap">
+    <div class="section-title">
+      <span class="section-tag">⚡ 싸인다 런칭 한정 혜택!</span>
+      <h2 style="color:#fff;">가맹비 <span class="red" style="color:var(--accent);">70% 할인</span></h2>
+      <p>200호점이 채워지는 순간, 정상가로 복구됩니다.</p>
+    </div>
+    <div class="bignum-card">
+      <div class="bignum-left">
+        <span class="bn-tag">LIMITED · 200호점</span>
+        <h3>1,000만원 → <b style="color:yellow" >300만 원</b> <br>지금이 시작할 타이밍</h3>
+        <p>한 번 결제로 <b>평생 운영 가능</b>한 온라인 매장 구조.<br>월세도, 인건비도, 재고도, 인테리어도 0원입니다.<br><br>지금 합류하면 정상가의 30%만으로 시작할 수 있습니다.</p>
+      </div>
+      <div class="bignum-right">
+        <div class="bn-before">기존 가맹비</div>
+        <div class="bn-strike">1,000 만 원</div>
+        <div class="bn-arrow">▼</div>
+        <div class="bn-after-lab">200호점 한정</div>
+        <div class="bn-big">300 <span class="unit">만 원</span></div>
+        <div class="bn-note">VAT 별도 / 평생 1회 / 추가 유지비 없음</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Compare -->
+<section class="compare" id="why">
+  <div class="wrap">
+    <div class="section-title">
+      <span class="section-tag">VS</span>
+      <h2><span class="red">오프라인</span> 매장 vs <span class="hl">온라인</span> 매장</h2>
+      <p>같은 자본을 어디에 넣을지가, 5년 뒤 결과를 가릅니다.</p>
+    </div>
+    <div class="compare-wrap">
+      <div class="compare-table">
+        <div class="ct-cell ct-head"></div>
+        <div class="ct-cell ct-head off">오프라인 매장</div>
+        <div class="ct-cell ct-head on">싸인다 온라인 매장</div>
+
+        <div class="ct-cell ct-row-label">초기 자본</div>
+        <div class="ct-cell off"><span class="x">✕</span> 권리금 + 보증금 + 인테리어 = 평균 5,000만원~</div>
+        <div class="ct-cell on"><span class="o">✓</span> <b>패키지 1회 300만원</b> (평생 유지)</div>
+
+        <div class="ct-cell ct-row-label">월 고정비</div>
+        <div class="ct-cell off"><span class="x">✕</span> 월세 200~400만원 + 인건비</div>
+        <div class="ct-cell on"><span class="o">✓</span> <b>0원</b></div>
+
+        <div class="ct-cell ct-row-label">재고 부담</div>
+        <div class="ct-cell off"><span class="x">✕</span> 매입 후 안 팔리면 그대로 손실</div>
+        <div class="ct-cell on"><span class="o">✓</span> <b>본사 발주 구조</b>, 재고 0</div>
+
+        <div class="ct-cell ct-row-label">운영 시간</div>
+        <div class="ct-cell off"><span class="x">✕</span> 출퇴근 + 영업시간 묶임</div>
+        <div class="ct-cell on"><span class="o">✓</span> <b>24시간 자동 운영</b></div>
+
+        <div class="ct-cell ct-row-label">수익 구조</div>
+        <div class="ct-cell off"><span class="x">✕</span> 매출 - 비용 (마진율 낮음)</div>
+        <div class="ct-cell on"><span class="o">✓</span> <b>리워드 + 분양 수익</b> 이중 구조</div>
+
+        <div class="ct-cell ct-row-label">확장 가능성</div>
+        <div class="ct-cell off"><span class="x">✕</span> 매장 늘릴수록 자본·관리 부담</div>
+        <div class="ct-cell on"><span class="o">✓</span> <b>네트워크 확장형</b>, 추가 자본 0</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- System Flow -->
+<section class="system" id="system">
+  <div class="wrap">
+    <div class="section-title">
+      <span class="section-tag">🔁 수익 구조</span>
+      <h2>소비 → 리워드 → <span class="red">수익</span><br>이게 싸인다 구조입니다</h2>
+      <p>그냥 소비만 하고 끝나는 게 아니라, 쓴 돈이 다시 돌아오는 시스템</p>
+    </div>
+    <div class="flow">
+      <div class="flow-step">
+        <span class="step">STEP 1</span>
+        <div class="ico">🛒</div>
+        <h3>소비</h3>
+        <p>일반 쇼핑몰처럼 상품을 구매합니다. 가격은 동일, 다른 점은 <b>리워드가 쌓인다</b>는 것.</p>
+        <span class="arrow">→</span>
+      </div>
+      <div class="flow-step">
+        <span class="step">STEP 2</span>
+        <div class="ico">💰</div>
+        <h3>리워드</h3>
+        <p>구매 금액의 일부가 매일 나눠서 적립됩니다. 사이트 내에서 <b>현금처럼 사용 가능</b>.</p>
+        <span class="arrow">→</span>
+      </div>
+      <div class="flow-step">
+        <span class="step">STEP 3</span>
+        <div class="ico">📈</div>
+        <h3>수익</h3>
+        <p>점주는 자신의 쇼핑몰을 통해 가입한 회원의 구매에서 <b>지속 수익</b>이 발생합니다. 현금 인출 가능.</p>
+      </div>
+    </div>
+    <div style="text-align:center;background:#fff;padding:32px;border-radius:20px;border:2px dashed var(--primary);">
+      <p style="font-size:18px;color:var(--gray-700);margin:0;">
+        <b style="color:var(--primary);">핵심:</b> 한 번 구축한 내 쇼핑몰은, <b>꺼지지 않는 수익 채널</b>이 됩니다.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 1:1 Manager -->
+<section class="manager">
+  <div class="wrap">
+    <div class="section-title">
+      <span class="section-tag" style="background:#1A1A1A;color:var(--accent);">🤝 안심 지원</span>
+      <h2>혼자 하는 게 아니라,<br><span class="red" style="color:var(--accent);">담당자가 같이 합니다</span></h2>
+    </div>
+    <div class="manager-grid">
+      <div class="manager-left">
+        <h3>
+          궁금한 점, 걱정되는 점<br>
+          <span class="yellow">계약 전에 다 물어보세요.</span>
+        </h3>
+        <p>
+          싸인다는 가입 후 방치하지 않습니다.<br>
+          가입 검토 단계부터 운영, 수익 정산까지<br>
+          <b style="color:var(--accent);">1:1 전담 매니저</b>가 처음부터 끝까지 함께합니다.
+        </p>
+        <ul class="manager-list">
+          <li>구조가 이해 안 되면 카톡으로 바로 질문</li>
+          <li>계약 전 모든 비용·수익 시뮬레이션 무료 제공</li>
+          <li>가입 후에도 운영 가이드 1:1 배정</li>
+          <li>월별 수익 리포트 자동 발송</li>
+        </ul>
+      </div>
+      <div class="chat-mock">
+        <div class="chat-time">싸인다 1:1 담당자 · 오후 2:14</div>
+        <div class="chat-bubble">
+          <div class="ava">담</div>
+          <div class="msg">안녕하세요 :) 싸인다 마켓 담당자 김OO입니다. 어떤 점이 가장 궁금하세요?</div>
+        </div>
+        <div class="chat-bubble me">
+          <div class="msg">다단계 아닌 거 맞나요...? 솔직히 좀 무서워서요</div>
+        </div>
+        <div class="chat-bubble">
+          <div class="ava">담</div>
+          <div class="msg">충분히 그러실 수 있어요! 싸인다는 <b>쇼핑몰 분양</b> 구조라 다단계와는 완전히 다릅니다. 오늘 설명회에 오시면 구조도 한번에 보여드릴게요.</div>
+        </div>
+        <div class="chat-bubble me">
+          <div class="msg">설명회 신청은 어떻게 하나요?</div>
+        </div>
+        <div class="chat-bubble">
+          <div class="ava">담</div>
+          <div class="msg">아래 폼에 이름·연락처만 남겨주시면 1시간 내 일정 안내 드릴게요 🙂</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VS Cards -->
+<section class="vsc">
+  <div class="wrap">
+    <div class="section-title">
+      <span class="section-tag">🏪 결정의 순간</span>
+      <h2>같은 돈으로 <span class="red">어디에</span> 시작할까요?</h2>
+    </div>
+    <div class="vs-grid">
+      <div class="vs-card off">
+        <span class="vs-tag">오프라인 매장</span>
+        <h3>5,000만원 ~ 1억<br>그래도 못 끝나는 부담</h3>
+        <ul>
+          <li>매월 월세·인건비 고정비 폭탄</li>
+          <li>재고 떠안으면 그게 손실</li>
+          <li>출퇴근, 영업시간 묶임</li>
+          <li>매장 늘릴수록 자본·관리 부담</li>
+          <li>경기 영향 직격</li>
+        </ul>
+      </div>
+      <div class="vs-card on">
+        <span class="vs-tag">싸인다 온라인 매장</span>
+        <h3>300만원 1회로<br>평생 유지되는 매장</h3>
+        <ul>
+          <li>월 고정비 0원</li>
+          <li>본사 발주 구조, 재고 0</li>
+          <li>24시간 자동 운영</li>
+          <li>네트워크 확장 = 추가 자본 0</li>
+          <li>리워드 + 분양 수익 이중 구조</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="section-title">
+      <span class="section-tag">❓ 자주 묻는 질문</span>
+      <h2>이 정도는 <span class="red">먼저 답해드릴게요</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <div class="faq-q"><span class="qmark">Q</span><span class="qtxt">이거 다단계 아닌가요?</span><span class="ico">+</span></div>
+        <div class="faq-a">
+          싸인다는 <b>쇼핑몰 분양</b> 구조입니다. 점주님은 본인의 온라인 쇼핑몰을 운영하시고, 그 쇼핑몰에서 발생한 매출의 일정 비율이 수익으로 들어옵니다. 회원을 모아야만 돈을 버는 구조가 아니라, 쇼핑몰이 돌아가는 한 자동으로 수익이 발생합니다.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="qmark">Q</span><span class="qtxt">300만원 외에 추가 비용이 있나요?</span><span class="ico">+</span></div>
+        <div class="faq-a">
+          200호점 한정 패키지는 <b>가맹비 300만원 1회 결제로 평생 유지</b>됩니다. 별도 월 유지비, 로열티는 없습니다. (VAT 별도)
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="qmark">Q</span><span class="qtxt">제가 직접 상품을 매입해야 하나요?</span><span class="ico">+</span></div>
+        <div class="faq-a">
+          아니요. 본사 큐레이션 상품이 그대로 점주님 쇼핑몰에 입점됩니다. 재고·배송·CS는 본사가 처리합니다. 점주님은 운영과 마케팅에만 집중하시면 됩니다.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="qmark">Q</span><span class="qtxt">수익은 언제부터, 어떻게 받나요?</span><span class="ico">+</span></div>
+        <div class="faq-a">
+          쇼핑몰 오픈 직후부터 매출이 발생하면 적립이 시작됩니다. <b>파트너스 점주에 한해 현금 인출</b>이 가능하며, 정산 주기와 방식은 1:1 담당자가 안내드립니다.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="qmark">Q</span><span class="qtxt">설명회는 꼭 가야 하나요?</span><span class="ico">+</span></div>
+        <div class="faq-a">
+          구조와 수익 시뮬레이션은 글보다 직접 듣고 질문하시는 게 가장 정확합니다. 부담스러우시면 <b>1:1 비대면 상담</b>도 가능하니 폼에 표시해주세요.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="qmark">Q</span><span class="qtxt">중간에 그만두면 환불되나요?</span><span class="ico">+</span></div>
+        <div class="faq-a">
+          공정거래위원회 가맹사업법 기준에 따라 환불 정책이 적용됩니다. 자세한 내용은 계약 전 1:1 담당자가 서면으로 안내드립니다.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Apply -->
+<section class="apply" id="apply">
+  <div class="wrap">
+    <div class="section-title">
+      <span class="section-tag" style="background:rgba(255,255,255,.15);color:#fff;">🚀 지금 시작하기</span>
+      <h2>200호점이 닫히기 전에<br><span class="hl" style="color:var(--accent);background:transparent;">설명회부터 신청하세요</span></h2>
+      <p>1시간이면 구조가 완전히 이해됩니다. 결정은 그 다음에 하셔도 늦지 않아요.</p>
+    </div>
+    <div class="apply-grid">
+      <div class="apply-info">
+        <h3>지금 신청하면<br><span class="yellow">이번 주 안에 상담 가능</span></h3>
+        <p>신청 폼 제출 후 <b>평균 1시간 이내</b> 1:1 담당자가 직접 연락드립니다. 설명회는 온라인/오프라인 모두 가능합니다.</p>
+
+        <div class="info-card">
+          <div class="lab">📅 설명회 일정</div>
+          <div class="val">매주 토요일 오후 2시, 7시</div>
+        </div>
+        <div class="info-card">
+          <div class="lab">📍 진행 방식</div>
+          <div class="val">오프라인 본사 미팅룸</div>
+        </div>
+        <div class="info-card">
+          <div class="lab">⏱ 소요 시간</div>
+          <div class="val">설명 40분 + 질의응답 20분</div>
+        </div>
+        <div class="info-card">
+          <div class="lab">💸 참가비</div>
+          <div class="val">무료 (사전 예약 필수)</div>
+        </div>
+      </div>
+      <form class="form-card" onsubmit="event.preventDefault();alert('신청이 접수되었습니다. 1시간 이내에 담당자가 연락드립니다.');">
+        <h3>설명회 신청 / 1:1 상담</h3>
+        <p class="desc">정보는 상담 외 어떤 용도로도 사용되지 않습니다.</p>
+
+        <div class="fg">
+          <label>이름 <span class="req">*</span></label>
+          <input type="text" placeholder="홍길동" required>
+        </div>
+        <div class="fg-row">
+          <div class="fg">
+            <label>연락처 <span class="req">*</span></label>
+            <input type="tel" placeholder="010-0000-0000" required>
+          </div>
+          <div class="fg">
+            <label>이메일</label>
+            <input type="email" placeholder="(선택)">
+          </div>
+        </div>
+        <div class="fg-row">
+          <div class="fg">
+            <label>거주 지역</label>
+            <select>
+              <option>서울</option><option>경기/인천</option><option>부산/경남</option>
+              <option>대구/경북</option><option>광주/전라</option><option>대전/충청</option>
+              <option>강원</option><option>제주</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>관심 유입 경로</label>
+            <select>
+              <option>인스타그램</option><option>유튜브</option><option>네이버</option>
+              <option>지인 소개</option><option>기타</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg">
+          <label>희망 상담 방식</label>
+          <select>
+            <option>오프라인 설명회 (본사 방문)</option>
+            <option>1:1 비대면 카톡 상담</option>
+            <option>1:1 전화 상담</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>궁금한 점</label>
+          <textarea rows="3" placeholder="(선택) 미리 알고 싶은 점을 적어주시면 담당자가 준비해서 연락드립니다."></textarea>
+        </div>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="agree" required>
+          <label for="agree">개인정보 수집·이용에 동의합니다. (필수)</label>
+        </div>
+
+        <button type="submit" class="btn-submit">설명회 신청하기 →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">싸인다<span class="dot">.</span>마켓</div>
+        <div class="footer-info">
+          소비가 수익이 되는 쇼핑몰 분양 플랫폼<br>
+          (주)싸인다마켓 · 대표 OOO · 사업자번호 000-00-00000<br>
+          서울특별시 강남구 OOOOO · contact@signdamarket.com
+        </div>
+      </div>
+      <div class="footer-cta">
+        <div class="footer-tel-lab">설명회 문의</div>
+        <div class="footer-tel">1588-0000</div>
+        <div style="font-size:13px;color:#666;">평일 10:00 - 19:00 / 주말·공휴일 휴무</div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 SIGNDA MARKET. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- Floating Buttons -->
+<div class="floating">
+  <a href="#apply" class="float-btn" title="설명회 신청">📝</a>
+  <a href="#" class="float-btn kakao" title="카톡 상담">💬</a>
+</div>
+
+<script>
+// FAQ toggle
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    q.parentElement.classList.toggle('open');
+  });
+});
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const id=a.getAttribute('href');
+    if(id.length>1){
+      const t=document.querySelector(id);
+      if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+    }
+  });
+});
+</script>
+</body>
+</html>
